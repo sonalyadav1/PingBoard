@@ -1,0 +1,17 @@
+const express = require('express');
+const cors = require('cors');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
+
+const app = express();
+
+app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(express.json());
+
+app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+
+// later: app.use('/api/auth', authRoutes); etc.
+
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
