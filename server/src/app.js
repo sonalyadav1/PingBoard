@@ -1,3 +1,4 @@
+const monitorRoutes = require('./routes/monitorRoutes');
 const authRoutes = require('./routes/authRoutes');
 const express = require('express');
 const cors = require('cors');
@@ -11,7 +12,7 @@ app.use(express.json());
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
 app.use('/api/auth', authRoutes);
-
+app.use('/api/monitors', monitorRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
