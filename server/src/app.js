@@ -1,3 +1,4 @@
+const authRoutes = require('./routes/authRoutes');
 const express = require('express');
 const cors = require('cors');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
@@ -9,7 +10,7 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
-// later: app.use('/api/auth', authRoutes); etc.
+app.use('/api/auth', authRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
